@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jejak Liar</title>
-<meta name="claude:search" content="Situs wisata petualangan Indonesia dalam bahasa Indonesia. Pengunjung memfilter empat belas destinasi (gunung, air, laut, gua, alam), mencocokkan trip dengan level dan bulan, membuka detail dengan daftar bawaan, dan menyalin ringkasan rencana. Tampilan bergaya peta topografi dengan garis kontur, tipografi kondensed dan aksen oranye sinyal. Mirip situs ekspedisi atau panduan pendakian.">
+<meta name="claude:search" content="Situs wisata petualangan Indonesia dalam bahasa Indonesia. Pengunjung memfilter empat belas destinasi (gunung, air, laut, gua), mencocokkan trip dengan level dan bulan, membuka detail dengan daftar bawaan, dan menyalin ringkasan rencana. Tampilan bergaya peta topografi dengan garis kontur, tipografi kondensed dan aksen oranye sinyal. Mirip situs ekspedisi atau panduan pendakian.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -149,7 +149,7 @@ select{font:inherit;background:var(--card);color:var(--ink);border:1px solid var
 </style>
 <div class="wrap">
   <div class="head">
-    <h2>Empat belas jalur, lima medan</h2>
+    <h2>Empat belas jalur, empat medan</h2>
     <div class="chips" id="chips" role="group" aria-label="Filter medan"></div>
   </div>
   <div class="grid" id="grid"></div>
@@ -216,7 +216,7 @@ dialog::backdrop{background:rgba(8,14,11,.7)}
 .pack label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
 .pack input{margin-top:6px;accent-color:var(--flare);width:16px;height:16px;flex:none}
 .tip{border-left:4px solid var(--flare);padding:6px 0 6px 14px;background:var(--card)}
-.dvid{display:block;width:100%;margin-top:10px;background:#000}
+.dvid{display:block;max-width:100%;max-height:70vh;margin:10px auto 0;background:#000}
 .dact{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 </style>
 <button class="dx" id="dClose" aria-label="Tutup detail">✕</button>
@@ -227,7 +227,7 @@ dialog::backdrop{background:rgba(8,14,11,.7)}
 (function(){
 var MON=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 var MS=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-var CAT={gunung:'Gunung',air:'Air',laut:'Laut',gua:'Gua',alam:'Alam'};
+var CAT={gunung:'Gunung',air:'Air',laut:'Laut',gua:'Gua'};
 var PACK={
  gunung:['Sepatu gunung yang sudah dipakai berkali-kali','Jaket windproof dan lapisan hangat','Headlamp dan baterai cadangan','Air 2–3 liter dan makanan ringan','Jas hujan atau ponco','P3K pribadi dan obat rutin','Powerbank'],
  air:['Helm dan pelampung dari operator (cek kondisinya)','Sepatu air atau sandal gunung bertali','Baju quick-dry','Dry bag untuk ponsel','Satu set baju kering untuk pulang'],
@@ -255,10 +255,10 @@ var D=[
  desc:'Gunung dengan sabana luas dan pemandangan Merapi dari puncak. Beberapa jalur populer: Selo, Suwanting, Wekas, dan Thekelan.',
  hl:['Sabana terbuka sepanjang punggungan','Pemandangan Merapi di seberang','Bintang yang jelas saat cuaca cerah'],
  tip:'Angin di punggungan kencang. Pasang tenda di tempat terlindung.'},
-{id:'ungaran',name:'Ungaran',place:'Kabupaten Semarang, Jawa Tengah',cat:'gunung',alt:2050,stat:['Ketinggian','2.050 mdpl'],diff:2,days:'1–2 hari',months:[4,5,6,7,8,9,10],
- desc:'Gunung yang cocok untuk latihan sebelum menanjak ke yang lebih tinggi. Jalur populernya lewat Mawar, Promasan, dan Perantunan, dengan Candi Gedong Songo di lerengnya.',
- hl:['Hutan lembap dan kebun teh di jalur bawah','Jalur menengah untuk melatih stamina','Mampir ke Candi Gedong Songo setelah turun'],
- tip:'Berangkat pagi supaya turun sebelum kabut sore menutup jalur.'},
+{id:'perantunan',name:'Gunung Ungaran',place:'Jalur Perantunan, Bandungan, Kabupaten Semarang',cat:'gunung',alt:2050,stat:['Ketinggian','2.050 mdpl'],diff:2,days:'1–2 hari',months:[4,5,6,7,8,9,10],
+ desc:'Pendakian Gunung Ungaran lewat jalur Perantunan di Bandungan. Jalur ini dimulai dari pintu masuk dengan loket, lalu menyusuri jalan setapak dan ladang dengan pemandangan lembah serta gunung di kejauhan. Jalur populer lainnya adalah Mawar dan Promasan.',
+ hl:['Mulai dari pintu masuk Perantunan di Bandungan','Jalan setapak dengan pemandangan lembah','Candi Gedong Songo di lereng yang sama untuk disinggahi setelah turun'],
+ tip:'Cek aturan dan izin pendakian dulu. Berangkat pagi supaya turun sebelum kabut sore menutup jalur.'},
 {id:'rajaampat',name:'Raja Ampat',place:'Papua Barat Daya',cat:'laut',alt:0,stat:['Aktivitas','Selam dan snorkeling'],diff:2,days:'4–6 hari',months:[10,11,12,1,2,3,4],
  desc:'Gugusan pulau karst dan perairan dengan keanekaragaman karang yang sangat tinggi. Bisa dijelajahi dengan homestay atau kapal, termasuk titik pandang Piaynemo dan Wayag.',
  hl:['Snorkeling di terumbu karang dangkal','Titik pandang pulau karst','Menginap di homestay warga'],
@@ -283,14 +283,14 @@ var D=[
  desc:'Mata air besar yang menjadi sumber air utama bagi Salatiga dan sekitarnya. Kolam alami berair jernih ini juga dipakai sebagai tempat berendam dan bermain air.',
  hl:['Kolam alami berair jernih','Berendam dan bermain air bersama keluarga','Kawasan resapan air yang dijaga warga'],
  tip:'Kawasan ini sumber air warga. Jangan membuang sampah dan ikuti aturan pengelola.'},
-{id:'pelantunan',name:'Pelantunan Bandungan',place:'Bandungan, Kabupaten Semarang',cat:'alam',alt:1500,stat:['Lokasi','Bandungan'],diff:2,days:'Menyusul',months:[4,5,6,7,8,9,10],
- desc:'Petualangan di kawasan Bandungan, lereng Gunung Ungaran yang sejuk. Foto, video, dan detail jalur dari perjalanan langsung akan ditambahkan.',
- hl:['Udara sejuk khas lereng Ungaran','Dokumentasi foto dan video dari perjalanan langsung'],
- tip:'Detail jalur dan waktu tempuh sedang disiapkan. Tanya lewat WhatsApp untuk jadwal terbaru.'},
-{id:'situk',name:'Mata Air Situk',place:'Lokasi menyusul',cat:'air',alt:0,stat:['Jenis','Mata air'],diff:1,days:'Menyusul',months:[4,5,6,7,8,9,10],
- desc:'Mata air yang termasuk dalam rangkaian petualangan Jejak Liar. Foto, video, dan detail lokasi dari perjalanan langsung akan ditambahkan.',
- hl:['Dokumentasi foto dan video dari perjalanan langsung'],
- tip:'Detail lokasi dan akses sedang disiapkan. Tanya lewat WhatsApp untuk informasi terbaru.'}
+{id:'situk',name:'Mata Air Si Tuk',place:'Lokasi menyusul',cat:'air',alt:0,stat:['Jenis','Kolam mata air'],diff:1,days:'Setengah hari',months:[4,5,6,7,8,9,10],
+ desc:'Wisata air alami berupa kolam renang dari mata air. Menuju ke sana kamu menyusuri jalan setapak di tengah sawah hijau dengan gunung tampak di kejauhan.',
+ hl:['Jalan setapak menembus hamparan sawah hijau','Gunung tampak di kejauhan sepanjang perjalanan','Kolam renang berair mata air'],
+ tip:'Cek jam buka dan harga dulu sebelum berangkat.'},
+{id:'telomoyo',name:'Gunung Telomoyo',place:'Perbatasan Kabupaten Semarang dan Magelang',cat:'gunung',alt:1894,stat:['Ketinggian','1.894 mdpl'],diff:1,days:'Setengah hari',months:[4,5,6,7,8,9,10],
+ desc:'Gunung yang bisa dicapai dengan sepeda motor lewat jalan gunung yang menanjak. Dari ketinggian kamu melihat lembah, perbukitan, dan awan yang terbentang luas.',
+ hl:['Naik motor menyusuri jalan gunung','Pemandangan lembah dan perbukitan dari atas','Hamparan awan saat cuaca cerah'],
+ tip:'Cek cuaca, kondisi jalan, dan tiket dulu sebelum berangkat.'}
 ];
 
 // ---------- util ----------
@@ -424,7 +424,7 @@ function openD(id){
  var d=D.filter(function(x){return x.id===id})[0];if(!d)return;
  var pack=PACK[d.cat].map(function(t,i){return '<li><label><input type="checkbox" id="pk-'+i+'"><span>'+t+'</span></label></li>'}).join('');
  dBody.innerHTML=
- '<div>'+pic(d)+'<video class="dvid" controls playsinline preload="metadata" src="photos/'+d.id+'.mp4" onerror="this.remove()"></video></div>'+
+ '<div>'+pic(d)+'<video class="dvid" controls playsinline preload="metadata" poster="photos/'+d.id+'.jpg" src="photos/'+d.id+'.mp4" onerror="this.remove()"></video></div>'+
  '<div><span class="mono" style="color:var(--pine)">'+CAT[d.cat]+' · '+d.place+'</span><h2 id="dTitle">'+d.name+'</h2></div>'+
  '<div class="facts"><div><span class="mono">'+d.stat[0]+'</span><b>'+d.stat[1]+'</b></div><div><span class="mono">Kesulitan</span>'+diffBars(d.diff)+'</div><div><span class="mono">Durasi</span><b>'+d.days+'</b></div><div><span class="mono">Musim terbaik</span><b>'+bestText(d.months)+'</b></div></div>'+
  '<p style="margin:0">'+d.desc+'</p>'+
