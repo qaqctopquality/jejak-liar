@@ -92,6 +92,11 @@ a{color:inherit}button{font:inherit;color:inherit}
 .stats span{color:var(--muted)}
 </style>
 <canvas id="contour" aria-hidden="true"></canvas>
+<svg class="ridge" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+  <path class="r1" d="M0 70 L90 42 L170 66 L270 24 L370 62 L470 34 L560 70 L680 20 L790 64 L900 30 L1010 72 L1120 38 L1230 68 L1330 30 L1440 60 L1440 150 L0 150Z"/>
+  <path class="r2" d="M0 98 L110 70 L210 96 L330 58 L430 92 L540 64 L650 100 L770 56 L880 94 L990 62 L1100 98 L1210 68 L1320 94 L1440 72 L1440 150 L0 150Z"/>
+  <path class="r3" d="M0 126 L140 104 L260 124 L400 96 L520 122 L660 100 L790 126 L930 98 L1060 124 L1200 102 L1320 124 L1440 108 L1440 150 L0 150Z"/>
+</svg>
 <div class="wrap">
   <div class="hero-grid"><div class="hl">
   <p class="mono" style="margin:0 0 18px;color:var(--pine)">Indonesia · 14 jalur terpilih</p>
@@ -275,6 +280,26 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </style>
 <div class="wrap"><span>Jejak Liar · panduan petualangan Indonesia</span><span><a href="https://www.tiktok.com/@agembloroe" target="_blank" rel="noopener">TikTok @agembloroe</a> · <a href="#top">Kembali ke atas ↑</a></span></div>
 </footer>
+
+<style id="bg">
+/* Latar belakang: langit dan siluet di hero, pola titik di daftar destinasi, bagian gelap bergambar dari foto sendiri */
+#hero{border-bottom:0;background:radial-gradient(55% 75% at 88% 8%,color-mix(in srgb,var(--flare) 24%,transparent),transparent 62%),linear-gradient(180deg,color-mix(in srgb,var(--pine) 16%,var(--paper)) 0%,var(--paper) 100%)}
+#hero .wrap{padding-bottom:200px}
+.ridge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:150px;display:block;pointer-events:none}
+.ridge .r1{fill:var(--pine);opacity:.16}
+.ridge .r2{fill:var(--pine);opacity:.30}
+.ridge .r3{fill:var(--paper)}
+#cocokkan{background:radial-gradient(50% 70% at 0% 0%,color-mix(in srgb,var(--pine) 12%,transparent),transparent 70%)}
+#destinasi{background-image:radial-gradient(color-mix(in srgb,var(--pine) 22%,transparent) 1.2px,transparent 1.8px);background-size:24px 24px}
+#kamera{--ink:#E8EFE5;--paper:#0B130F;--muted:#9FB4A8;--mist:#2A3D33;--card:#14211A;--flare:#FF6A3D;--on-flare:#1a0a04;color:var(--ink);padding:80px 0 88px;
+ background:radial-gradient(60% 55% at 85% 0%,color-mix(in srgb,#FF6A3D 22%,transparent),transparent 70%),radial-gradient(50% 60% at 0% 100%,color-mix(in srgb,#3B8B66 26%,transparent),transparent 70%),linear-gradient(180deg,#0B130F,#101D16)}
+#kamera .reelc .more{color:var(--ink)}
+#tentang{position:relative;isolation:isolate;padding:72px 0;background:linear-gradient(180deg,var(--paper),color-mix(in srgb,var(--pine) 14%,var(--paper)))}
+#tentang::before{content:'';position:absolute;inset:0;z-index:-1;background:url(photos/perantunan.jpg) center 62%/cover;opacity:.24;filter:blur(1.5px) saturate(1.1);-webkit-mask-image:linear-gradient(90deg,transparent 15%,#000 85%);mask-image:linear-gradient(90deg,transparent 15%,#000 85%)}
+#aturan{position:relative;isolation:isolate;--ink:#E8EFE5;--paper:#0B130F;--flare:#FF6A3D;background:#0B130F;color:#E8EFE5}
+#aturan::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,19,15,.78),rgba(11,19,15,.94)),url(photos/semirang.jpg) center 94%/cover;filter:saturate(1.15)}
+footer{background:var(--paper)}
+</style>
 
 <a id="waFab" class="fab" target="_blank" rel="noopener" href="#">
 <style>
